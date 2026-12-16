@@ -165,14 +165,18 @@ class ResumeManagementApi
      * @param  string $src_lang Optional. Language in which the following *Data* entities are expressed: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the detected *Attachment.CV.File* language is assumed as &#x60;src_lang&#x60;. (optional)
      * @param  string $dst_lang Optional. Destination language in which the following *Data* entities are translated: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the input or detected &#x60;src_lang&#x60; is assumed as &#x60;dst_lang&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
+     * @param  bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
+     * @param  bool $cacheEnabled Whether to enable content caching (optional, default to false)
+     * @param  string|null $IdContentCache Optional identifier for the cached CV content
+     * @param  string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ItemIdResponse
      */
-    public function addResumePOST($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
+    public function addResumePOST($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
-        list($response) = $this->addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache);
+        list($response) = $this->addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache, $IdCandidate);
         return $response;
     }
 
@@ -188,14 +192,18 @@ class ResumeManagementApi
      * @param  string $src_lang Optional. Language in which the following *Data* entities are expressed: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the detected *Attachment.CV.File* language is assumed as &#x60;src_lang&#x60;. (optional)
      * @param  string $dst_lang Optional. Destination language in which the following *Data* entities are translated: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the input or detected &#x60;src_lang&#x60; is assumed as &#x60;dst_lang&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
+     * @param bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
+     * @param bool $cacheEnabled Whether to enable content caching (optional, default to false)
+     * @param string|null $IdContentCache Optional identifier for the cached CV content
+     * @param string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ItemIdResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
+    public function addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
-        $request = $this->addResumePOSTRequest($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache);
+        $request = $this->addResumePOSTRequest($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache, $IdCandidate);
 
         try {
             $options = $this->createHttpClientOption();
@@ -489,11 +497,15 @@ class ResumeManagementApi
      * @param  string $src_lang Optional. Language in which the following *Data* entities are expressed: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the detected *Attachment.CV.File* language is assumed as &#x60;src_lang&#x60;. (optional)
      * @param  string $dst_lang Optional. Destination language in which the following *Data* entities are translated: *Skills*, *WorkExperiences.Skills*, *JobTitles*, *WorkExperiences.PositionTitle* and *Languages*.If missing, the input or detected &#x60;src_lang&#x60; is assumed as &#x60;dst_lang&#x60;. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
+     * @param bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
+     * @param bool $cacheEnabled Whether to enable content caching (optional, default to false)
+     * @param string|null $IdContentCache Optional identifier for the cached CV content
+     * @param string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function addResumePOSTRequest($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
+    public function addResumePOSTRequest($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
 
         // verify the required parameter 'indexname' is set
@@ -582,6 +594,15 @@ class ResumeManagementApi
             $IdContentCache,
             'cache_id', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params - IdCandidate
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $IdCandidate,
+            'candidate_id', // param base name
+            'inst', // openApiType
             'form', // style
             true, // explode
             false // required
