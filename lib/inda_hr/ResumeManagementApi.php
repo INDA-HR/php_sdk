@@ -167,16 +167,16 @@ class ResumeManagementApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
      * @param  bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
      * @param  bool $cacheEnabled Whether to enable content caching (optional, default to false)
-     * @param  string|null $idContentCache Optional identifier for the cached CV content
-     * @param  string|null $idCandidate Optional identifier of the candidate to prevent semantic candidate duplication
+     * @param  string|null $IdContentCache Optional identifier for the cached CV content
+     * @param  string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ItemIdResponse
      */
-    public function addResumePOST($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null, ?string $idCandidate = null)
+    public function addResumePOST($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
-        list($response) = $this->addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $idContentCache, $idCandidate);
+        list($response) = $this->addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache, $IdCandidate);
         return $response;
     }
 
@@ -194,16 +194,16 @@ class ResumeManagementApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
      * @param bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
      * @param bool $cacheEnabled Whether to enable content caching (optional, default to false)
-     * @param string|null $idContentCache Optional identifier for the cached CV content
-     * @param string|null $idCandidate Optional identifier of the candidate to prevent semantic candidate duplication
+     * @param string|null $IdContentCache Optional identifier for the cached CV content
+     * @param string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ItemIdResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null, ?string $idCandidate = null)
+    public function addResumePOSTWithHttpInfo($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
-        $request = $this->addResumePOSTRequest($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $idContentCache, $idCandidate);
+        $request = $this->addResumePOSTRequest($indexname, $file_item_request, $sync, $resume_id, $src_lang, $dst_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache, $IdCandidate);
 
         try {
             $options = $this->createHttpClientOption();
@@ -499,13 +499,13 @@ class ResumeManagementApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['addResumePOST'] to see the possible values for this operation
      * @param bool $isOcrEnabled Whether to enable OCR processing (optional, default to false)
      * @param bool $cacheEnabled Whether to enable content caching (optional, default to false)
-     * @param string|null $idContentCache Optional identifier for the cached CV content
-     * @param string|null $idCandidate Optional identifier of the candidate to prevent semantic candidate duplication
+     * @param string|null $IdContentCache Optional identifier for the cached CV content
+     * @param string|null $IdCandidate Optional identifier of the candidate to prevent semantic candidate duplication
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function addResumePOSTRequest($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null, ?string $idCandidate = null)
+    public function addResumePOSTRequest($indexname, $file_item_request, $sync = false, $resume_id = null, $src_lang = null, $dst_lang = null, string $contentType = self::contentTypes['addResumePOST'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null, ?string $IdCandidate = null)
     {
 
         // verify the required parameter 'indexname' is set
@@ -591,7 +591,7 @@ class ResumeManagementApi
         ) ?? []);
         // query params - IdContentCache
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $idContentCache,
+            $IdContentCache,
             'cache_id', // param base name
             'string', // openApiType
             'form', // style
@@ -600,7 +600,7 @@ class ResumeManagementApi
         ) ?? []);
         // query params - IdCandidate
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $idCandidate,
+            $IdCandidate,
             'candidate_id', // param base name
             'inst', // openApiType
             'form', // style
@@ -4089,9 +4089,9 @@ class ResumeManagementApi
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseModelsErrorModel|\OpenAPI\Client\Model\BaseModelsErrorModel
      */
-    public function updateResumePUT($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null)
+    public function updateResumePUT($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
     {
-        list($response) = $this->updateResumePUTWithHttpInfo($indexname, $resume_id, $update_item_request, $src_lang, $contentType, $isOcrEnabled, $cacheEnabled, $idContentCache);
+        list($response) = $this->updateResumePUTWithHttpInfo($indexname, $resume_id, $update_item_request, $src_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache);
         return $response;
     }
 
@@ -4110,9 +4110,9 @@ class ResumeManagementApi
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\BaseItemIdResponse|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\ErrorModel|\OpenAPI\Client\Model\BaseModelsErrorModel|\OpenAPI\Client\Model\BaseModelsErrorModel, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateResumePUTWithHttpInfo($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null)
+    public function updateResumePUTWithHttpInfo($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
     {
-        $request = $this->updateResumePUTRequest($indexname, $resume_id, $update_item_request, $src_lang, $contentType, $isOcrEnabled, $cacheEnabled, $idContentCache);
+        $request = $this->updateResumePUTRequest($indexname, $resume_id, $update_item_request, $src_lang, $contentType, $isOcrEnabled, $cacheEnabled, $IdContentCache);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4381,7 +4381,7 @@ class ResumeManagementApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateResumePUTRequest($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $idContentCache = null)
+    public function updateResumePUTRequest($indexname, $resume_id, $update_item_request, $src_lang = null, string $contentType = self::contentTypes['updateResumePUT'][0], bool $isOcrEnabled = false, bool $cacheEnabled = false, ?string $IdContentCache = null)
     {
 
         // verify the required parameter 'indexname' is set
@@ -4444,7 +4444,7 @@ class ResumeManagementApi
         ) ?? []);
         // query params - IdContentCache
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $idContentCache,
+            $IdContentCache,
             'cache_id', // param base name
             'string', // openApiType
             'form', // style
